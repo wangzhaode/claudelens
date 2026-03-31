@@ -1,7 +1,14 @@
 {
-  "name": "tmp-vite",
-  "private": true,
-  "version": "0.0.0",
+  "name": "claudelens",
+  "private": false,
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "wangzhaode",
+  "description": "AI coding CLI conversation visualizer - supports Claude Code, Codex, Gemini CLI, OpenCode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wangzhaode/claudelens.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,73 +1,62 @@
-# React + TypeScript + Vite
+# ClaudeLens
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A visual analytics tool for AI coding CLI conversations. Supports **Claude Code**, **Codex**, **Gemini CLI**, and **OpenCode**.
 
-Currently, two official plugins are available:
+![ClaudeLens](public/icon_claude.svg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Multi-tool support** — Browse and analyze sessions from Claude Code, Codex, Gemini CLI, and OpenCode
+- **Timeline view** — Step-by-step conversation flow with expandable tool calls and sub-agents
+- **Flow view** — DAG-based visualization of conversation structure using React Flow
+- **Token analytics** — Context window charts, cumulative token usage, and top consumers
+- **Cost estimation** — Per-session and per-project cost breakdown by model
+- **Search** — Filter projects and sessions by keyword
+- **Dark / Light theme** — Warm Claude Orange design system
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Quick Start
 
-## Expanding the ESLint configuration
+```bash
+# Clone
+git clone https://github.com/wangzhaode/claudelens.git
+cd claudelens
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# Install
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Run
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173 in your browser. ClaudeLens automatically detects installed CLI tools and reads their session data.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Supported Tools
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Tool | Data Location | Format |
+|------|--------------|--------|
+| Claude Code | `~/.claude/projects/` | JSONL |
+| Codex | `~/.codex/sessions/` | JSONL |
+| Gemini CLI | `~/.gemini/tmp/` | JSON |
+| OpenCode | `~/.local/share/opencode/opencode.db` | SQLite |
+
+## Tech Stack
+
+- **React 19** + **TypeScript**
+- **Vite** (dev server + API middleware)
+- **Tailwind CSS v4**
+- **React Flow** (@xyflow/react) for flow visualization
+- **Recharts** for token analytics charts
+- **Clawd Icons** — pixel-art icon set
+
+## Scripts
+
+```bash
+npm run dev      # Start dev server
+npm run build    # Build for production
+npm run preview  # Preview production build
+npm run lint     # Run ESLint
 ```
+
+## License
+
+[MIT](LICENSE)
